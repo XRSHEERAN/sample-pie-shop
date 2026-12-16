@@ -31,6 +31,7 @@ const categoryRoutes = categories.map((item) => {
 });
 
 import {Router} from 'express';
+import metaCapi from './meta-capi';
 const router = new Router();
 
 router.get('/app-shell', appShell);
@@ -42,6 +43,22 @@ router.get(/\/(index.html)?$/, index);
 router.get('/:id', product.get);
 router.get('/search/:query', search.get);
 
+router.post('/api/meta-capi', (req, res) => {
+  const body = req.body || {};
+  if (metaCapi.ALLOWED_EVENTS.indexOf(body.event_name) === -1 ||
+      typeof body.event_id !== 'string' || !body.event_id) {
+    res.status(400).json({error: 'invalid event'});
+    return;
+  }
+  metaCapi.sendEvent({
+    event_name: body.event_name,
+    event_id: body.event_id.slice(0, 100),
+    event_source_url: typeof body.event_source_url === 'string' ?
+        body.event_source_url.slice(0, 500) : undefined,
+    user_data: metaCapi.userDataFromRequest(req),
+    custom_data: body.custom_data,
+  }).then((result) => res.json(result));
+});
 router.post('/:id/cart', product.addToCart);
 router.post('/payment', payment.pay);
 

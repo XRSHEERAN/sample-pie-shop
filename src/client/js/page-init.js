@@ -19,8 +19,11 @@
 import {instance as lazyImg} from './lazy-img.js';
 import highlightCategory from './highlight-category.js';
 import updateOnlineStatus from './online.js';
+import {initMetaEvents, trackPageView} from './meta-events.js';
 
 function initializePage() {
+  trackPageView();
+  initMetaEvents();
   updateOnlineStatus();
   lazyImg.loadImages();
   highlightCategory();

@@ -1,11 +1,11 @@
-<main id="product" data-category="{{product.category}}">
+<main id="product" data-category="{{product.category}}" data-meta-event="ViewContent" data-content-id="{{product.id}}" data-content-name="{{product.name}}" data-value="{{product.price}}" data-currency="USD">
   <img class="lazy" data-id="{{product.id}}" alt="{{product.name}}" srcset="">
   <div>
     <h1>{{product.name}}</h1>
     <div id="price">${{product.price}}</div>
     <div id="description">{{product.description}}</div>
     <div id="features">{{{product.features}}}</div>
-    <form action="/{{product.url}}/cart" method="post">
+    <form action="/{{product.url}}/cart" method="post" data-meta-form-event="AddToCart" data-content-id="{{product.id}}" data-content-name="{{product.name}}" data-value="{{product.price}}" data-currency="USD">
       <button class="add-to-cart">Add to Cart</button>
     </form>
   </div>

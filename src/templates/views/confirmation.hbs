@@ -1,4 +1,4 @@
-<main id="confirmation">
+<main id="confirmation"{{#if metaPurchase}} data-meta-event="Purchase" data-meta-event-id="{{metaPurchase.event_id}}" data-content-id="{{metaPurchase.content_ids}}" data-value="{{metaPurchase.value}}" data-currency="USD" data-num-items="{{metaPurchase.num_items}}"{{/if}}>
 
 <h1>Order confirmation</h1>
 
