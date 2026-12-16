@@ -1,9 +1,9 @@
-<main id="shipping-and-payment">
+<main id="shipping-and-payment" data-meta-event="InitiateCheckout" data-content-id="{{metaContentIds}}" data-value="{{cart.totalPrice}}" data-currency="USD" data-num-items="{{cart.totalQty}}">
 
     <h1>Shipping and payment</h1>
 
     {{#if cart.totalQty }}
-    <form action="/payment" method="post">
+    <form action="/payment" method="post" data-meta-form-event="AddPaymentInfo" data-content-id="{{metaContentIds}}" data-value="{{cart.totalPrice}}" data-currency="USD" data-num-items="{{cart.totalQty}}">
 
         <section id="billing">
 

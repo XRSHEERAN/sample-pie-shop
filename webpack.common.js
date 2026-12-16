@@ -16,6 +16,7 @@ module.exports = {
     'product_main.js': './src/client/js/product-main.js',
     'cart_main.js': './src/client/js/cart-main.js',
     'search_main.js': './src/client/js/search-main.js',
+    'meta_main.js': './src/client/js/meta-main.js',
   },
   module: {
     rules: [{

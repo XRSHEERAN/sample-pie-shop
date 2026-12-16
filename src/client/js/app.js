@@ -32,8 +32,14 @@ import '../styles/shipping-and-payment.css';
 import {instance as router} from './router';
 import {searchInput} from './search-input';
 import updateOnlineStatus from './online.js';
+import {initMetaEvents} from './meta-events.js';
 
 export default function initApp() {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMetaEvents);
+  } else {
+    initMetaEvents();
+  }
   // Enable client side routing
   router.enable();
 
